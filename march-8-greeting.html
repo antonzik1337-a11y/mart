@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С 8 Марта, девчонки!</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Lora:wght@400;600&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Lora', serif;
+            background: linear-gradient(135deg, #fce7f3 0%, #f3e8ff 50%, #fce7f3 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #2c3e50;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 64px;
+            color: #ec4899;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .subtitle {
+            font-size: 18px;
+            color: #6b7280;
+            margin-bottom: 20px;
+        }
+
+        .controls {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        button {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 50px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .btn-effects {
+            background: linear-gradient(135deg, #c084fc 0%, #a855f7 100%);
+            color: white;
+        }
+
+        .btn-effects:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(168, 85, 247, 0.4);
+        }
+
+        .btn-music {
+            background: linear-gradient(135deg, #38bdf8 0%, #0ea5e9 100%);
+            color: white;
+        }
+
+        .btn-music:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(14, 165, 233, 0.4);
+        }
+
+        .btn-guestbook {
+            background: linear-gradient(135deg, #f472b6 0%, #ec4899 100%);
+            color: white;
+        }
+
+        .btn-guestbook:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(236, 72, 153, 0.4);
+        }
+
+        .gallery-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            text-align: center;
+            margin: 40px 0 30px;
+            color: #be185d;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .gallery-item {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            transition: transform 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .gallery-item-name {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            color: white;
+            padding: 20px;
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: linear-gradient(135deg, #fce7f3 0%, #f3e8ff 100%);
+            border: 3px dashed #ec4899;
+            border-radius: 30px;
+            padding: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(236, 72, 153, 0.3);
+        }
+
+        .card-photo {
+            width: 100%;
+            height: 200px;
+            border-radius: 20px;
+            object-fit: cover;
+            margin-bottom: 20px;
+            border: 4px solid white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .card-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .card-heart {
+            text-align: center;
+            font-size: 40px;
+            margin-bottom: 15px;
+            animation: bounce 1s infinite;
+        }
+
+        .card-hint {
+            text-align: center;
+            font-size: 12px;
+            color: #9ca3af;
+            margin-bottom: 15px;
+        }
+
+        .card-message {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            font-size: 14px;
+            line-height: 1.6;
+            color: #4b5563;
+            display: none;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .card-message.active {
+            display: block;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float-up {
+            0% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-100px) scale(0.5);
+            }
+        }
+
+        @keyframes fall {
+            0% {
+                opacity: 1;
+                transform: translateY(0) rotateZ(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(100vh) rotateZ(360deg);
+            }
+        }
+
+        .particle {
+            position: fixed;
+            pointer-events: none;
+            font-size: 20px;
+        }
+
+        .heart {
+            position: fixed;
+            pointer-events: none;
+            font-size: 24px;
+        }
+
+        .confetti {
+            position: fixed;
+            pointer-events: none;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        .guestbook-section {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 30px;
+            padding: 40px;
+            margin-top: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            display: none;
+        }
+
+        .guestbook-section.active {
+            display: block;
+            animation: fadeInDown 0.5s ease-out;
+        }
+
+        .guestbook-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            color: #ec4899;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #2c3e50;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #fce7f3;
+            border-radius: 12px;
+            font-family: 'Lora', serif;
+            font-size: 14px;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #ec4899;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background: linear-gradient(135deg, #f472b6 0%, #ec4899 100%);
+            color: white;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(236, 72, 153, 0.4);
+        }
+
+        .messages-list {
+            margin-top: 30px;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        .message-item {
+            background: #f9f5ff;
+            padding: 20px;
+            border-left: 4px solid #ec4899;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            animation: fadeInDown 0.3s ease-out;
+        }
+
+        .message-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            color: #be185d;
+            margin-bottom: 8px;
+        }
+
+        .message-text {
+            color: #4b5563;
+            line-height: 1.6;
+        }
+
+        .back-button {
+            background: #9ca3af;
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .back-button:hover {
+            background: #6b7280;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 40px;
+            }
+
+            .gallery {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .controls {
+                flex-direction: column;
+            }
+
+            button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>💐 С 8 Марта! 💐</h1>
+            <p class="subtitle">Для наших чудесных девочек</p>
+            <p class="subtitle">Нажмите на карточку, чтобы увидеть поздравление • Двойной клик = сердечко</p>
+        </header>
+
+        <div class="controls">
+            <button class="btn-effects" onclick="toggleEffects()">✨ Включить эффекты</button>
+            <button class="btn-music" onclick="toggleGuestbook()">📝 Гостевая книга</button>
+        </div>
+
+        <div id="main-content">
+            <div class="gallery-title">✨ Наши красавицы ✨</div>
+            <div class="gallery" id="gallery"></div>
+
+            <div class="cards-grid" id="cards-grid"></div>
+        </div>
+
+        <div class="guestbook-section" id="guestbook">
+            <button class="back-button" onclick="toggleGuestbook()">← Назад</button>
+            <div class="guestbook-title">✨ Гостевая книга ✨</div>
+            
+            <div class="form-group">
+                <label>Ваше имя</label>
+                <input type="text" id="guestName" placeholder="Введите ваше имя...">
+            </div>
+
+            <div class="form-group">
+                <label>Ваше поздравление</label>
+                <textarea id="guestMessage" placeholder="Напишите поздравление..."></textarea>
+            </div>
+
+            <button class="btn-submit" onclick="submitMessage()">Отправить</button>
+
+            <div class="messages-list" id="messages-list"></div>
+        </div>
+    </div>
+
+    <script>
+        let effectsActive = false;
+        const girls = [
+            {
+                name: 'Полина',
+                message: 'За твою ответственность, лидерство и заботу о нас! Спасибо за то, что ты держишь нашу группу в порядке. Пусть весна принесёт тебе радость и вдохновение!',
+                photo: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg=='
+            },
+            {
+                name: 'Аня',
+                message: 'За твою помощь, поддержку и верность! Ты всегда рядом, когда нужна помощь. Пусть 8 марта подарит тебе улыбки и чудесные моменты!'
+            },
+            {
+                name: 'Оля',
+                message: 'За твою доброту, позитив и весёлый нрав! С тобой рядом всегда светлее и веселее. Желаю тебе счастья и ярких впечатлений!'
+            },
+            {
+                name: 'Яна',
+                message: 'За твой ум, творчество и интересные идеи! Ты вдохновляешь нас своей энергией. Пусть этот праздник будет ярким и незабываемым!'
+            },
+            {
+                name: 'Ульяна',
+                message: 'За твою верность, надёжность и чуткость! Ты настоящая подруга, на которую можно положиться. Желаю тебе весны в душе и радости в сердце!'
+            },
+            {
+                name: 'Марина',
+                message: 'За твою улыбку, доброту и искренность! Ты даришь нам тепло и позитив. Пусть 8 марта принесёт тебе столько же радости, сколько ты даёшь нам!'
+            }
+        ];
+
+        function initCards() {
+            const grid = document.getElementById('cards-grid');
+            const gallery = document.getElementById('gallery');
+
+            girls.forEach((girl, index) => {
+                // Галерея
+                const galleryItem = document.createElement('div');
+                galleryItem.className = 'gallery-item';
+                galleryItem.innerHTML = `
+                    <img src="${girl.photo || 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22300%22%3E%3Crect fill=%22%23f3e8ff%22 width=%22300%22 height=%22300%22/%3E%3C/svg%3E'}" alt="${girl.name}">
+                    <div class="gallery-item-name">${girl.name}</div>
+                `;
+                gallery.appendChild(galleryItem);
+
+                // Карточка
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `
+                    ${girl.photo ? `<img src="${girl.photo}" class="card-photo" alt="${girl.name}">` : ''}
+                    <div class="card-name">${girl.name}</div>
+                    <div class="card-heart">💓</div>
+                    <div class="card-hint">✨ Нажми на карточку ✨</div>
+                    <div class="card-message">${girl.message}</div>
+                `;
+
+                card.addEventListener('click', () => {
+                    const msg = card.querySelector('.card-message');
+                    msg.classList.toggle('active');
+                    if (effectsActive) createConfetti(event);
+                });
+
+                card.addEventListener('dblclick', (e) => {
+                    if (effectsActive) createHearts(e);
+                });
+
+                card.addEventListener('mousemove', (e) => {
+                    if (effectsActive) createParticles(e);
+                });
+
+                grid.appendChild(card);
+            });
+        }
+
+        function createConfetti(e) {
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                const colors = ['#fbbf24', '#f472b6', '#a78bfa', '#60a5fa'];
+                confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.top = '-10px';
+                confetti.style.animation = `fall ${2 + Math.random()}s linear forwards`;
+                document.body.appendChild(confetti);
+
+                setTimeout(() => confetti.remove(), 3000);
+            }
+        }
+
+        function createHearts(e) {
+            const rect = e.currentTarget.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+
+            for (let i = 0; i < 5; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.textContent = '💕';
+                heart.style.left = (rect.left + x) + 'px';
+                heart.style.top = (rect.top + y) + 'px';
+                heart.style.animation = `float-up 1s ease-out forwards`;
+                document.body.appendChild(heart);
+
+                setTimeout(() => heart.remove(), 1000);
+            }
+        }
+
+        function createParticles(e) {
+            if (Math.random() > 0.7) {
+                const rect = e.currentTarget.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.textContent = '✨';
+                particle.style.left = (rect.left + x) + 'px';
+                particle.style.top = (rect.top + y) + 'px';
+                particle.style.animation = `float-up 0.8s ease-out forwards`;
+                document.body.appendChild(particle);
+
+                setTimeout(() => particle.remove(), 800);
+            }
+        }
+
+        function toggleEffects() {
+            effectsActive = !effectsActive;
+            const btn = document.querySelector('.btn-effects');
+            btn.textContent = effectsActive ? '✨ Эффекты вкл ✨' : '✨ Включить эффекты';
+        }
+
+        function toggleGuestbook() {
+            const guestbook = document.getElementById('guestbook');
+            const main = document.getElementById('main-content');
+            guestbook.classList.toggle('active');
+            main.style.display = guestbook.classList.contains('active') ? 'none' : 'block';
+        }
+
+        function submitMessage() {
+            const name = document.getElementById('guestName').value.trim();
+            const message = document.getElementById('guestMessage').value.trim();
+
+            if (!name || !message) {
+                alert('Пожалуйста, заполните все поля!');
+                return;
+            }
+
+            const messages = JSON.parse(localStorage.getItem('guestbook_messages') || '[]');
+            messages.unshift({
+                name,
+                message,
+                timestamp: new Date().toLocaleString('ru-RU')
+            });
+
+            localStorage.setItem('guestbook_messages', JSON.stringify(messages));
+
+            document.getElementById('guestName').value = '';
+            document.getElementById('guestMessage').value = '';
+
+            loadMessages();
+        }
+
+        function loadMessages() {
+            const messages = JSON.parse(localStorage.getItem('guestbook_messages') || '[]');
+            const list = document.getElementById('messages-list');
+            list.innerHTML = '';
+
+            if (messages.length === 0) {
+                list.innerHTML = '<p style="text-align: center; color: #9ca3af;">Пока нет сообщений. Будьте первыми! 💕</p>';
+                return;
+            }
+
+            messages.forEach(msg => {
+                const item = document.createElement('div');
+                item.className = 'message-item';
+                item.innerHTML = `
+                    <div class="message-name">${msg.name}</div>
+                    <div class="message-text">${msg.message}</div>
+                    <div style="font-size: 12px; color: #9ca3af; margin-top: 8px;">${msg.timestamp}</div>
+                `;
+                list.appendChild(item);
+            });
+        }
+
+        // Инициализация
+        window.addEventListener('load', () => {
+            initCards();
+            loadMessages();
+        });
+    </script>
+</body>
+</html>
